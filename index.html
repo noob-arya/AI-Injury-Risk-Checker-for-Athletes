@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Injury Risk Checker</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-wrapper">
+    <div class="container">
+        <div class="header">
+            <div class="icon-wrapper">
+                <i class="fa-solid fa-shield-heart"></i>
+            </div>
+            <h1>AI Injury Risk Checker</h1>
+            <p class="subtitle">Assess your workout injury risk in seconds</p>
+        </div>
+
+        <form id="riskForm">
+            <div class="form-group">
+                <label><i class="fa-solid fa-dumbbell"></i> Workout Type</label>
+                <select id="workout">
+                    <option value="Running">🏃 Running</option>
+                    <option value="Gym">💪 Gym</option>
+                    <option value="Handball">🤾 Handball</option>
+                    <option value="Football">⚽ Football</option>
+                    <option value="Other">🔄 Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fa-solid fa-location-dot"></i> Pain Location</label>
+                <select id="location">
+                    <option value="Shoulder">🩺 Shoulder</option>
+                    <option value="Knee">🦵 Knee</option>
+                    <option value="Ankle">🦶 Ankle</option>
+                    <option value="Back">📏 Back</option>
+                    <option value="Wrist">✋ Wrist</option>
+                    <option value="None">✅ None</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fa-solid fa-fire"></i> Pain Intensity <span class="intensity-badge" id="intensityBadge">0</span></label>
+                <div class="slider-container">
+                    <input type="range" id="intensity" min="0" max="10" value="0">
+                    <div class="slider-labels">
+                        <span>No Pain</span>
+                        <span>Severe</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fa-solid fa-comment-medical"></i> Describe your problem</label>
+                <textarea id="description" placeholder="e.g., pain after running, felt a twister while lifting..."></textarea>
+            </div>
+
+            <button type="button" onclick="analyze()" class="analyze-btn">
+                <i class="fa-solid fa-brain"></i> Analyze Risk
+            </button>
+        </form>
+
+        <div id="result" class="output hidden">
+            <div class="risk-header">
+                <div class="risk-icon" id="riskIcon"></div>
+                <div class="risk-label" id="riskLevel"></div>
+            </div>
+            <div class="risk-details">
+                <div class="detail-item">
+                    <i class="fa-solid fa-bandaid"></i>
+                    <span class="detail-label">Possible Injury</span>
+                    <span class="detail-value" id="injury"></span>
+                </div>
+                <div class="detail-item">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span class="detail-label">Likely Cause</span>
+                    <span class="detail-value" id="cause"></span>
+                </div>
+                <div class="detail-item">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    <span class="detail-label">Recovery Plan</span>
+                    <span class="detail-value" id="recovery"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- LINK JS -->
+<script src="script.js"></script>
+
+</body>
+</html>
